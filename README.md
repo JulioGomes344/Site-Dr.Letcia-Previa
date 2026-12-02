@@ -1,18 +1,20 @@
-# Site Dra. Letícia Fernandes (v3)
+# Site Dra. Letícia Fernandes (v4)
 
-Site estático servido por um servidor Node mínimo, sem dependências.
+Site institucional do Instituto Letícia Fernandes, por Connect Pro. Node puro, sem dependências.
 
-- `public/` — o site (`index.html` e `assets/img/`)
-- `server.js` — serve a pasta `public` na porta definida em `PORT`
-- `package.json` — `npm start` roda `node server.js`
+## Publicar no Railway
+1. Envie todo o conteúdo desta pasta para o repositório do GitHub (substituindo os arquivos da versão anterior).
+2. O Railway detecta o `package.json` e roda `npm start`.
 
-## Rodar local
+## Variáveis (Railway > Variables)
+| Variável | Para que serve | Quando definir |
+| --- | --- | --- |
+| `SITE_URL` | Endereço oficial, sem barra no final (ex.: `https://www.dominio.com.br`). Usado nas URLs canônicas, no sitemap e nos dados estruturados. | Quando o domínio definitivo estiver apontado. |
+| `ALLOW_INDEXING` | `true` libera o site para o Google. | Somente após a aprovação final. |
 
-    npm start
+Sem `ALLOW_INDEXING=true` o site fica em **modo prévia**: `robots.txt` bloqueia tudo e todas as páginas saem com `noindex`.
 
-Abre em http://localhost:3000
-
-## Railway
-
-Novo projeto a partir deste repositório. O Railway detecta o Node e roda `npm start`.
-Depois, gere um domínio público nas configurações de rede do serviço.
+## Estrutura
+- `server.js`: servidor, redirecionamentos, `robots.txt` e `sitemap.xml`.
+- `rotas.json`: lista de páginas (gerada junto com o site).
+- `public/`: uma página `.html` por endereço (`/cirurgia-intima` usa `public/cirurgia-intima.html`), imagens, fontes, CSS e JS.
