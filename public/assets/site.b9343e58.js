@@ -343,7 +343,7 @@
       [nome, tel].forEach(function (el) { var v = !el.value.trim(); erro(el, v); if (v && !bad) bad = el; });
       if (bad) { bad.focus(); if (st) st.textContent = 'Preencha os campos indicados para continuar.'; return; }
       var pref = $('[name=preferencia]:checked', form);
-      var txt = 'Olá! Conheci o site da Dra. Letícia e gostaria de agendar uma avaliação.\n\n' +
+      var txt = 'Olá! Conheci o site da Dra. Letícia e gostaria de agendar uma consulta.\n\n' +
         'Nome: ' + nome.value.trim() + '\nContato: ' + tel.value.trim() + '\nPreferência de atendimento: ' + (pref ? pref.value : 'A definir');
       var url = 'https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(txt);
       if (st) st.innerHTML = 'O WhatsApp foi aberto com a sua mensagem. Se a janela não abrir, <a class="x-inline" target="_blank" rel="noopener noreferrer" href="' + url + '">toque aqui</a>.';
