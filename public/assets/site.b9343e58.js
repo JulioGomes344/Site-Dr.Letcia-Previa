@@ -352,5 +352,3 @@
     form.addEventListener('input', function (ev) { if (ev.target.hasAttribute('aria-invalid') && ev.target.value.trim()) erro(ev.target, false); });
   });
 })();
-
-;window.addEventListener('hashchange',function(){document.querySelectorAll('video').forEach(function(v){v.pause()})});
