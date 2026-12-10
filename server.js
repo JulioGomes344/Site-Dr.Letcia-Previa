@@ -44,15 +44,25 @@ function pagina(req, res, arquivo, status) {
   });
 }
 
-http.createServer((req, res) => {
+// Redirecionamento permanente, sempre para um caminho deste site
+function redireciona(res, destino) {
+  res.writeHead(301, { Location: destino, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Content-Length': 0 });
+  res.end();
+}
+
+function trata(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return envia(req, res, 405, TIPOS['.txt'], 'Método não permitido.', { Allow: 'GET, HEAD' });
   let p;
   try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch (e) { return pagina(req, res, '404.html', 404); }
-  const busca = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-  if (p.length > 1 && p.endsWith('/')) { res.writeHead(301, { Location: p.replace(/\/+$/, '') + busca }); return res.end(); }
-  if (p.endsWith('.html') && p !== '/index.html') { res.writeHead(301, { Location: p.slice(0, -5) + busca }); return res.end(); }
-  if (REDIRECIONA[p.toLowerCase()]) { res.writeHead(301, { Location: REDIRECIONA[p.toLowerCase()] }); return res.end(); }
-  if (p !== p.toLowerCase() && ROTAS.todas.includes(p.slice(1).toLowerCase())) { res.writeHead(301, { Location: p.toLowerCase() }); return res.end(); }
+  // Endereços com caracteres de controle (quebra de linha, byte nulo) ou barra invertida são recusados
+  if (/[\u0000-\u001f\u007f\\]/.test(p)) return envia(req, res, 400, TIPOS['.txt'], 'Requisição inválida.');
+  // Barras repetidas viram uma só: o destino de um redirecionamento nunca começa com "//" (outro site)
+  p = p.replace(/\/{2,}/g, '/');
+  const busca = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')).replace(/[^\x21-\x7e]/g, '') : '';
+  if (p.length > 1 && p.endsWith('/')) return redireciona(res, encodeURI(p.replace(/\/+$/, '') || '/') + busca);
+  if (p.endsWith('.html') && p !== '/index.html') return redireciona(res, encodeURI(p.slice(0, -5)) + busca);
+  if (REDIRECIONA[p.toLowerCase()]) return redireciona(res, REDIRECIONA[p.toLowerCase()]);
+  if (p !== p.toLowerCase() && ROTAS.todas.includes(p.slice(1).toLowerCase())) return redireciona(res, encodeURI(p.toLowerCase()));
 
   if (p === '/robots.txt') {
     return envia(req, res, 200, TIPOS['.txt'], INDEXAR ? 'User-agent: *\nAllow: /\n\nSitemap: ' + base(req) + '/sitemap.xml\n' : 'User-agent: *\nDisallow: /\n', { 'Cache-Control': 'no-cache' });
@@ -75,4 +85,15 @@ http.createServer((req, res) => {
     const longo = /\/assets\/(fonts\/|site\.[0-9a-f]{8}\.)/.test(p);
     envia(req, res, 200, TIPOS[ext], buf, { 'Cache-Control': longo ? 'public, max-age=31536000, immutable' : 'public, max-age=604800' });
   });
+}
+
+// Nenhum erro inesperado derruba o site: a visita recebe "erro interno" e o servidor segue no ar
+http.createServer((req, res) => {
+  try { trata(req, res); }
+  catch (e) {
+    console.error('Erro ao atender', req.method, String(req.url).slice(0, 200), e && e.message);
+    try { if (!res.headersSent) { res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' }); } res.end('Erro interno.'); } catch (e2) { res.destroy(); }
+  }
 }).listen(PORT, '0.0.0.0', () => console.log('Site no ar na porta ' + PORT + (INDEXAR ? ' (liberado para buscadores)' : ' (modo prévia: bloqueado para buscadores)')));
+
+process.on('uncaughtException', (e) => console.error('Erro não tratado:', e && e.message));
