@@ -162,7 +162,7 @@
       img.classList.remove('ready');
       setTimeout(function () {
         img.onload = function () { img.classList.add('ready'); };
-        img.src = src.currentSrc || src.src; img.alt = src.alt;
+        img.src = src.getAttribute('src'); img.alt = src.alt;
         if (img.complete) img.classList.add('ready');
         cap.textContent = shots[idx].getAttribute('data-caption') || '';
         num.textContent = (idx + 1) + ' de ' + shots.length;

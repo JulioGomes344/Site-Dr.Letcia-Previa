@@ -272,4 +272,12 @@ body[data-page="links"] #topo,body[data-page="links"]>footer,body[data-page="lin
 @media (max-width:24.5rem){#topo .bar{gap:.6rem;padding-left:.9rem;padding-right:.9rem}#topo .bar>div:last-child{gap:.5rem}}
 @media (max-width:22.6rem){.x-brand-lf{width:1.8rem!important;height:1.8rem!important}#topo .bar>a.x-brand{gap:.4rem}.x-brand-t>span:first-child{font-size:1.04rem}.x-brand-sub{letter-spacing:.1em}}
 @media (max-width:21.55rem){.x-brand-lf{display:none}}
-@media (min-width:26.01rem) and (max-width:28.5rem){.x-brand-sub{font-size:.54rem;letter-spacing:.14em}.x-brand-t>span:first-child{font-size:1.12rem;white-space:nowrap}.x-brand-lf{width:2.1rem!important;height:2.1rem!important}#topo .bar>a.x-brand{gap:.5rem}}
+@media (min-width:26.01rem) and (max-width:30rem){.x-brand-sub{font-size:.54rem;letter-spacing:.14em}.x-brand-t>span:first-child{font-size:1.12rem;white-space:nowrap}.x-brand-lf{width:2.1rem!important;height:2.1rem!important}#topo .bar>a.x-brand{gap:.5rem}}
+
+/* Legibilidade: nenhum texto abaixo de 12 px (auditoria de 10/12, item 82) */
+.x-ficha h2,.x-ficha dt,.x-rel a .t,.x-post .t,.x-form label,.x-form legend,.x-gloss h3,.x-bio .s,.text-\[0\.7rem\],.text-\[0\.65rem\]{font-size:.75rem}
+.x-opts label{font-size:.95rem}
+.x-brand-sub{font-size:12px;letter-spacing:.14em}
+@media (max-width:30rem){.x-brand-sub{font-size:12px!important;text-transform:none;letter-spacing:.01em!important}}
+/* Menu do computador com Agendamento (item 22) */
+.x-nav{gap:.9rem}
