@@ -15,7 +15,7 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
 // Endereços antigos ou alternativos que levam à página correta (redirecionamento permanente)
 const REDIRECIONA = { '/ninfoplastia': '/cirurgia-intima', '/cirurgia-intima-a-laser': '/cirurgia-intima', '/perda-de-urina': '/incontinencia-urinaria', '/rejuvenescimento-intimo': '/flacidez-vaginal',
-  '/laser': '/laser-intimo', '/led': '/ledterapia', '/mulher-40-mais': '/mulher-40', '/nosso-instituto': '/instituto', '/consultorio': '/instituto', '/revela-se': '/instituto#instituto-revela-se',
+  '/laser': '/laser-intimo', '/led': '/ledterapia', '/mulher-40-mais': '/mulher-40', '/nosso-instituto': '/instituto', '/consultorio': '/instituto', '/revela-se': '/instituto',
   '/sobre-a-dra-leticia': '/sobre', '/contato': '/agendamento', '/agendar': '/agendamento', '/especialidades': '/ginecologia', '/tratamentos': '/tecnologias', '/diu': '/contracepcao', '/implanon': '/contracepcao',
   '/politica-de-privacidade': '/privacidade', '/index.html': '/' };
 
