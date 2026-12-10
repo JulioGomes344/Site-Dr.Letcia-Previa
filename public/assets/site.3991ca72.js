@@ -340,7 +340,7 @@
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var bad = null;
-      [nome, tel].forEach(function (el) { var v = !el.value.trim(); erro(el, v); if (v && !bad) bad = el; });
+      [nome, tel].forEach(function (el) { var v = !el.value.trim() || (el === tel && el.value.replace(/\D/g, '').length < 8); erro(el, v); if (v && !bad) bad = el; });
       if (bad) { bad.focus(); if (st) st.textContent = 'Preencha os campos indicados para continuar.'; return; }
       var pref = $('[name=preferencia]:checked', form);
       var txt = 'Olá! Conheci o site da Dra. Letícia e gostaria de agendar uma consulta.\n\n' +
@@ -354,3 +354,9 @@
 })();
 
 ;window.addEventListener('hashchange',function(){document.querySelectorAll('video').forEach(function(v){v.pause()})});
+
+/* Menu do celular aberto: a página não rola por trás e o botão flutuante sai da frente */
+(function () {
+  var b = document.getElementById('menu-btn'); if (!b || !window.MutationObserver) return;
+  new MutationObserver(function () { document.documentElement.classList.toggle('menu-aberto', b.getAttribute('aria-expanded') === 'true'); }).observe(b, { attributes: true, attributeFilter: ['aria-expanded'] });
+})();

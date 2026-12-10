@@ -281,3 +281,11 @@ body[data-page="links"] #topo,body[data-page="links"]>footer,body[data-page="lin
 @media (max-width:30rem){.x-brand-sub{font-size:12px!important;text-transform:none;letter-spacing:.01em!important}}
 /* Menu do computador com Agendamento (item 22) */
 .x-nav{gap:.9rem}
+
+/* Auditoria de 10/12: menu aberto no celular, áreas de toque e menu completo em notebooks */
+html.menu-aberto{overflow:hidden}
+html.menu-aberto #barra-movel{display:none}
+#menu-mobile>div{overscroll-behavior:contain}
+@media (pointer:coarse){footer .x-foot a{display:inline-flex;align-items:center;min-height:2.75rem}footer .x-foot ul>li+li{margin-top:0}footer .x-foot a.mt-3,footer .x-foot a.mt-6{margin-top:.25rem}.x-legal a{display:inline-block;padding:.6rem 0}.link-arrow{min-height:2.75rem}}
+@media (min-width:80rem){.x-nav{display:flex}.x-burger{display:none!important}#menu-mobile{display:none!important}}
+@media (min-width:80rem) and (max-width:86.99rem){.x-nav{gap:.62rem}.x-nav .nav-link{font-size:.76rem}#topo .bar{gap:.9rem;padding-left:1.5rem;padding-right:1.5rem}#topo .x-cta-top a{padding-left:.95rem!important;padding-right:.95rem!important}}

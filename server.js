@@ -17,7 +17,10 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 const REDIRECIONA = { '/ninfoplastia': '/cirurgia-intima', '/cirurgia-intima-a-laser': '/cirurgia-intima', '/perda-de-urina': '/incontinencia-urinaria', '/rejuvenescimento-intimo': '/flacidez-vaginal',
   '/laser': '/laser-intimo', '/led': '/ledterapia', '/mulher-40-mais': '/mulher-40', '/nosso-instituto': '/instituto', '/consultorio': '/instituto', '/revela-se': '/instituto',
   '/sobre-a-dra-leticia': '/sobre', '/contato': '/agendamento', '/agendar': '/agendamento', '/especialidades': '/ginecologia', '/tratamentos': '/tecnologias', '/diu': '/contracepcao', '/implanon': '/contracepcao',
-  '/politica-de-privacidade': '/privacidade', '/index.html': '/' };
+  '/politica-de-privacidade': '/privacidade', '/index.html': '/', '/inicio': '/', '/home': '/' };
+
+// O site só carrega arquivos próprios; a única exceção é o mapa do Google, aberto quando a pessoa pede
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'";
 
 function base(req) {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/+$/, '');
@@ -26,7 +29,7 @@ function base(req) {
 }
 function envia(req, res, status, tipo, corpo, extra) {
   const h = Object.assign({ 'Content-Type': tipo, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' }, extra || {});
+    'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'Content-Security-Policy': CSP }, extra || {});
   if (!INDEXAR) h['X-Robots-Tag'] = 'noindex, nofollow';
   const buf = Buffer.isBuffer(corpo) ? corpo : Buffer.from(corpo);
   const texto = /^(text\/|application\/(json|xml)|image\/svg)/.test(tipo);
