@@ -17,4 +17,5 @@ Sem `ALLOW_INDEXING=true` o site fica em **modo prévia**: `robots.txt` bloqueia
 ## Estrutura
 - `server.js`: servidor, redirecionamentos, `robots.txt` e `sitemap.xml`.
 - `rotas.json`: lista de páginas (gerada junto com o site).
+- `gerador/`: código que produz as páginas de `public/` (ver `gerador/LEIA-ME.md`). O servidor não usa esta pasta.
 - `public/`: uma página `.html` por endereço (`/cirurgia-intima` usa `public/cirurgia-intima.html`), imagens, fontes, CSS e JS.

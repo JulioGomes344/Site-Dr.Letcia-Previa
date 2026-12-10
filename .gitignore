@@ -1,0 +1,5 @@
+node_modules/
+gerador/saida/
+gerador/var/
+__pycache__/
+*.pyc
