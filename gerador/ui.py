@@ -94,6 +94,9 @@ def faq(items):
 
 HORARIOS = ['Segunda: 08h às 11h · 13h às 18h', 'Terça a sexta: 08h às 12h · 13h às 18h']
 
+EMAIL = 'leticia.ginecologista@gmail.com'
+NOTA_GOOGLE = ('5,0', '385', '11 de dezembro de 2026')  # nota, nº de avaliações e data da consulta ao perfil
+
 def cta(slug, titulo, texto, botao='Agende sua consulta', msg=None, segundo=None, slogan=False):
     """Bloco de encerramento com WhatsApp, horários e endereço."""
     seg = segundo or '<a %s class="%s">Informações de contato%s</a>' % (a('agendamento'), BTN_LINE_DARK, ARROW)
@@ -105,10 +108,11 @@ def cta(slug, titulo, texto, botao='Agende sua consulta', msg=None, segundo=None
             '<div class="mt-9 flex flex-col gap-3 sm:flex-row">%s%s</div></div>'
             '<dl class="border-y border-cream/15 text-sm leading-relaxed [&>div+div]:border-t [&>div+div]:border-cream/15">'
             '<div class="grid grid-cols-[6.5rem_1fr] gap-4 py-4"><dt class="text-xs uppercase tracking-[0.16em] text-sage">WhatsApp</dt><dd class="text-cream/85">%s</dd></div>'
+            '<div class="grid grid-cols-[6.5rem_1fr] gap-4 py-4"><dt class="text-xs uppercase tracking-[0.16em] text-sage">E-mail</dt><dd class="text-cream/85"><a href="mailto:%s" class="underline decoration-cream/30 underline-offset-4 hover:decoration-cream" style="overflow-wrap:anywhere">%s</a></dd></div>'
             '<div class="grid grid-cols-[6.5rem_1fr] gap-4 py-4"><dt class="text-xs uppercase tracking-[0.16em] text-sage">Horários</dt><dd class="text-cream/85">%s</dd></div>'
             '<div class="grid grid-cols-[6.5rem_1fr] gap-4 py-4"><dt class="text-xs uppercase tracking-[0.16em] text-sage">Endereço</dt><dd class="text-cream/85">Rua Júlio de Castilho, 212-S<span class="block">Centro · Lucas do Rio Verde - MT</span></dd></div></dl>'
             '</div></div></div></section>') % (slug, WRAP, ORN % '-right-32 -top-40', rot, slug, titulo, texto,
-                                              btn_wa(botao, msg, BTN_CREAM), seg, TEL, ''.join('<span class="block">%s</span>' % h for h in HORARIOS))
+                                              btn_wa(botao, msg, BTN_CREAM), seg, TEL, EMAIL, EMAIL.replace('@', '@<wbr>'), ''.join('<span class="block">%s</span>' % h for h in HORARIOS))
 
 def mapa():
     return ('<div class="x-mapa" data-mapa="%s"><div class="x-mapa-capa">%s<p class="font-display text-2xl">Rua Júlio de Castilho, 212-S</p><p class="text-sm text-cream/60">Centro · Lucas do Rio Verde - MT</p>'

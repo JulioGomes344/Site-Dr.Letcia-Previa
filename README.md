@@ -19,3 +19,7 @@ Sem `ALLOW_INDEXING=true` o site fica em **modo prévia**: `robots.txt` bloqueia
 - `rotas.json`: lista de páginas (gerada junto com o site).
 - `gerador/`: código que produz as páginas de `public/` (ver `gerador/LEIA-ME.md`). O servidor não usa esta pasta.
 - `public/`: uma página `.html` por endereço (`/cirurgia-intima` usa `public/cirurgia-intima.html`), imagens, fontes, CSS e JS.
+
+## Domínio definitivo
+
+O domínio escolhido pelo cliente é `draleticiafernandes.com.br`. Na hospedagem definitiva, defina `SITE_URL=https://www.draleticiafernandes.com.br` (ou sem `www`, conforme o apontamento) e, depois da aprovação final, `ALLOW_INDEXING=true`.

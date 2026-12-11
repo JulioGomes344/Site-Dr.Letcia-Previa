@@ -65,7 +65,7 @@ def footer(msg):
             '<a href="%s" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 text-sm text-cream transition-opacity hover:opacity-80">%s@draleticiaginecologista</a></div>%s%s'
             '<div class="text-sm"><p class="text-xs uppercase tracking-[0.18em] text-sage">Instituto</p><address class="mt-4 space-y-1 not-italic"><p>Rua Júlio de Castilho, 212-S</p><p>Centro · Lucas do Rio Verde - MT</p><p>CEP 78460-017</p></address>'
             '<a %s class="%s">Como chegar</a></div>'
-            '<div class="text-sm"><p class="text-xs uppercase tracking-[0.18em] text-sage">Atendimento</p><div class="mt-4 space-y-1">%s<p>%s</p></div><a %s class="%s">Agendar pelo WhatsApp</a></div></div>'
+            '<div class="text-sm"><p class="text-xs uppercase tracking-[0.18em] text-sage">Atendimento</p><div class="mt-4 space-y-1">%s<p>%s</p><p><a href="mailto:leticia.ginecologista@gmail.com" style="overflow-wrap:anywhere">leticia.ginecologista@gmail.com</a></p></div><a %s class="%s">Agendar pelo WhatsApp</a></div></div>'
             '<div class="%s x-legal mt-12 flex flex-col gap-2 border-t border-cream/10 pt-6 text-xs leading-relaxed text-cream/60 lg:flex-row lg:gap-10">'
             '<p>© 2026 Instituto Letícia Fernandes · CNPJ 44.432.866/0001-47. Responsável técnica: Dra. Letícia Fernandes, %s. As informações deste site têm caráter educativo e não substituem a consulta médica. <a %s>Política de privacidade</a>.</p>'
             '<p class="shrink-0">Desenvolvido por <a href="https://www.instagram.com/_connect.pro/" target="_blank" rel="noopener noreferrer">Connect Pro</a></p></div></footer>'
@@ -85,7 +85,7 @@ def jsonld(p):
     U = '__SITE_URL__'
     path = '' if p['slug'] == 'inicio' else '/' + p['slug']
     clinic = {'@type': ['MedicalClinic', 'Physician'], '@id': U + '/#instituto', 'name': 'Instituto Letícia Fernandes', 'alternateName': 'Dra. Letícia Fernandes | Ginecologista | Estética Íntima',
-              'url': U + '/', 'image': U + '/assets/img/og.jpg', 'logo': U + '/assets/img/lf-ouro.webp', 'telephone': '+55 65 99985-1781', 'medicalSpecialty': 'Gynecologic',
+              'url': U + '/', 'image': U + '/assets/img/og.jpg', 'logo': U + '/assets/img/lf-ouro.webp', 'telephone': '+55 65 99985-1781', 'email': 'leticia.ginecologista@gmail.com', 'medicalSpecialty': 'Gynecologic',
               'address': {'@type': 'PostalAddress', 'streetAddress': 'Rua Júlio de Castilho, 212-S', 'addressLocality': 'Lucas do Rio Verde', 'addressRegion': 'MT', 'postalCode': '78460-017', 'addressCountry': 'BR'},
               'areaServed': ['Lucas do Rio Verde', 'Mato Grosso'], 'hasMap': MAPS, 'sameAs': [INSTA],
               'openingHoursSpecification': [

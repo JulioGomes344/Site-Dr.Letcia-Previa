@@ -61,12 +61,12 @@ def avaliacoes_html(slug, n, titulo='O que as pacientes relatam <em>sobre o aten
     seta = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="size-4"%s><path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
     bt = 'flex size-11 items-center justify-center rounded-full border border-ink/25 transition-colors hover:border-ink hover:bg-ink hover:text-cream disabled:pointer-events-none disabled:opacity-30'
     return ('<section id="%s-avaliacoes" class="scroll-mt-24 py-20 lg:py-32"><div class="%s"><div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">%s'
-            '<p class="reveal max-w-xs text-sm leading-relaxed text-ink-soft">Trechos de avaliações públicas, publicadas pelas próprias pacientes no perfil do Instituto no Google.</p></div>'
+            '<p class="reveal max-w-xs text-sm leading-relaxed text-ink-soft"><strong class="font-medium text-ink">Nota %s no Google</strong>, com base em %s avaliações (consulta ao perfil em %s). Abaixo, trechos de avaliações públicas, publicadas pelas próprias pacientes no perfil do Instituto.</p></div>'
             '<div class="reveal mt-14" data-carousel><ul class="carousel flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2" tabindex="0" aria-label="Avaliações de pacientes. Use as setas ou deslize para navegar.">%s</ul>'
             '<div class="mt-7 flex items-center justify-between gap-6"><div class="carousel-dots flex gap-2" aria-hidden="true"></div><div class="flex gap-2">'
             '<button type="button" data-prev class="%s" aria-label="Avaliações anteriores">%s</button><button type="button" data-next class="%s" aria-label="Próximas avaliações">%s</button></div></div></div>'
             '<div class="reveal mt-9"><a href="%s" target="_blank" rel="noopener noreferrer" class="%s">Ver todas as avaliações no Google%s</a></div></div></section>') % (
-                slug, WRAP, head('Avaliações', titulo, n), cards, bt, seta % ' style="transform:rotate(180deg)"', bt, seta % '', MAPS, LINK, ARROW)
+                slug, WRAP, head('Avaliações', titulo, n), NOTA_GOOGLE[0], NOTA_GOOGLE[1], NOTA_GOOGLE[2], cards, bt, seta % ' style="transform:rotate(180deg)"', bt, seta % '', MAPS, LINK, ARROW)
 
 def revela_html(slug, n, fundo='bg-paper'):
     return ('<section id="%s-revela-se" class="scroll-mt-24 %s py-20 lg:py-28"><div class="%s x-cols"><div>%s</div>'
@@ -462,7 +462,7 @@ def privacidade():
          '<li>O provedor de hospedagem pode registrar dados técnicos de acesso, como endereço IP, data e hora, para segurança e funcionamento do serviço.</li></ul>'
          '<h2>WhatsApp, Instagram e Google Maps</h2><p>Os botões de agendamento abrem uma conversa no WhatsApp. O mapa interativo é fornecido pelo Google e só é carregado quando você o solicita. Esses serviços, assim como o Instagram, seguem as suas próprias políticas de privacidade.</p>'
          '<h2>Informações de saúde</h2><p>Não é necessário informar sintomas, exames ou diagnósticos para agendar. Esses assuntos são tratados em consulta, com sigilo médico. As informações enviadas pelo WhatsApp são utilizadas pela equipe do Instituto apenas para o atendimento e o agendamento.</p>'
-         '<h2>Seus direitos</h2><p>Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode solicitar a confirmação do tratamento, o acesso, a correção ou a eliminação dos seus dados pessoais. Para isso, fale com o Instituto pelo WhatsApp %s.</p>'
+         '<h2>Seus direitos</h2><p>Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode solicitar a confirmação do tratamento, o acesso, a correção ou a eliminação dos seus dados pessoais. Para isso, fale com o Instituto pelo e-mail <a href="mailto:leticia.ginecologista@gmail.com">leticia.ginecologista@gmail.com</a> ou pelo WhatsApp %s.</p>'
          '<h2>Caráter educativo do conteúdo</h2><p>As informações deste site têm finalidade educativa e não substituem a consulta médica. A indicação de exames e tratamentos depende de avaliação individual.</p>'
          '<h2>Atualizações</h2><p>Esta política pode ser atualizada. A data da última revisão aparece no início desta página.</p></div></div></section>') % (
              WRAP, crumbs(trail, 'Política de privacidade'), eyebrow('Privacidade'), btn_wa('Falar pelo WhatsApp', None), WRAP, TEL)
