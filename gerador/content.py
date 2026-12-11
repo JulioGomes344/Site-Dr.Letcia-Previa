@@ -43,7 +43,7 @@ T['cirurgia-intima'] = dict(
     nota='Como todo procedimento cirúrgico, a cirurgia íntima tem riscos e contraindicações. Na consulta, a Dra. Letícia explica cada um deles, apresenta as alternativas e conversa sobre o que se pode esperar do resultado, que varia de pessoa para pessoa.',
     tec=[('laser-intimo', 'Laser íntimo', 'Tecnologia utilizada na abordagem cirúrgica do Instituto.', 'laser-b.webp'),
          ('ledterapia', 'LEDterapia', 'Pode integrar o protocolo de recuperação, quando indicada.', 'led.webp')],
-    faq=[('Como saber se preciso de cirurgia?', 'A indicação depende da avaliação da anatomia, dos sintomas e das expectativas.'),
+    faq=[('Como saber se preciso de cirurgia?', 'A indicação depende da avaliação da aparência, dos sintomas e das expectativas.'),
          ('A cirurgia dói?', 'A equipe planeja anestesia e controle da dor conforme o procedimento.'),
          ('Quanto tempo dura a recuperação?', 'Varia conforme a técnica e a resposta individual; a médica orienta cada etapa.'),
          ('Quando posso voltar às relações?', 'Após avaliação da cicatrização e liberação médica.'),

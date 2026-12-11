@@ -300,7 +300,7 @@ def sobre():
           '<p>À frente do Instituto Letícia Fernandes, acredita em um cuidado que respeita a história, as necessidades e o momento de vida de cada mulher.</p></div></div></section>') % (
               WRAP, head('Apresentação', 'Uma trajetória dedicada à <em>saúde da mulher</em>.', n()))
     form = [('2014', 'Graduação em Medicina', 'Universidade Iguaçu (UNIG) · Nova Iguaçu – RJ'),
-            ('2018 a 2021', 'Residência Médica em Obstetrícia e Ginecologia', 'Hospital Irmã Denise (CASU) e Centro Universitário de Caratinga (UNEC) · Caratinga – MG. Programa credenciado pela CNRM/MEC, com título de especialista.')]
+            ('2018 a 2021', 'Residência Médica', 'Hospital Irmã Denise (CASU) e Centro Universitário de Caratinga (UNEC) · Caratinga – MG. Programa credenciado pela CNRM/MEC, com título de especialista (RQE 6242).')]
     h += ('<section id="sobre-formacao" class="scroll-mt-24 bg-paper py-20 lg:py-28"><div class="%s x-pilar"><div class="reveal x-pilar-foto">%s</div><div>%s<ol class="x-formacao">%s</ol>'
           '<p class="reveal x-aviso">Registro profissional: CRM-MT 13131. Registro de especialista: RQE 6242.</p></div></div></section>') % (
               WRAP, shot('certificados.webp', 'Dra. Letícia Fernandes diante dos diplomas e certificados, no Instituto', 'center 55%'), head('Formação', 'Formação e <em>especialização</em>.', n()),
